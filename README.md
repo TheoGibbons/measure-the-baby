@@ -4,6 +4,14 @@ A small, private baby growth-chart app. One Docker container, a persistent SQLit
 volume, and a framework-free single-page frontend. WHO percentile curves are checked
 in, so it draws charts with no internet access.
 
+## Use it
+
+[baby.sinkmailer.com](https://baby.sinkmailer.com/) — the app
+
+## Repo
+
+https://github.com/TheoGibbons/measure-the-baby
+
 ## Deploying to LIVE
 
 Needs only Docker and the Compose plugin. This path does not involve Traefik and
