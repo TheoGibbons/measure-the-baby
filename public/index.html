@@ -540,12 +540,54 @@
     }
 
     .chart-table tbody tr[data-id] { cursor: pointer; }
-    .chart-table tbody tr[data-id]:hover { background: var(--green-soft); }
+    .chart-table tbody tr[data-id]:hover,
+    .chart-table tbody tr.is-highlighted { background: var(--green-soft); }
+    .chart-table tr.is-highlighted td:first-child { box-shadow: inset 3px 0 0 var(--metric-color); }
     .chart-table th:nth-child(1) { width: 25%; }
     .chart-table th:nth-child(2) { width: 22%; }
     .chart-table th:nth-child(3) { width: 18%; }
     .chart-table td:last-child { color: var(--muted); }
     .calculated-tag { color: var(--blue); font-weight: 750; }
+
+    /* Both sit above the table, which can cover part of the plot. */
+    .chart-marker, .chart-tip { position: absolute; z-index: 4; pointer-events: none; }
+
+    .chart-marker {
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      background: var(--metric-color);
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--metric-color);
+    }
+
+    .chart-marker::before {
+      content: "";
+      position: absolute;
+      inset: -11px;
+      background: var(--metric-color);
+      border-radius: 50%;
+      opacity: .2;
+    }
+
+    .chart-tip {
+      left: 0;
+      top: 0;
+      width: max-content;
+      max-width: calc(100% - 12px);
+      padding: 7px 10px;
+      display: grid;
+      gap: 2px;
+      color: white;
+      background: var(--ink);
+      border-left: 3px solid var(--metric-color);
+      box-shadow: 0 5px 18px rgba(23,48,46,.22);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .chart-tip strong { font-size: 14px; }
 
     .chart-footnote {
       min-height: 28px;
@@ -923,22 +965,22 @@
       <section id="chartsGrid" class="charts-grid" aria-label="Growth charts">
         <article class="chart-card" style="--metric-color:#20736a" data-chart="length">
           <header class="chart-head"><span class="chart-index">01</span><div class="chart-title"><div class="chart-title-row"><h2>Length / height for age</h2><small class="chart-current" data-current="length"></small></div><p>Recumbent length under 2 years; standing height afterward · centimetres</p></div><button class="text-button no-print" data-view-history="length" type="button">View all</button></header>
-          <div class="chart-stage"><canvas data-canvas="length" role="img" aria-label="Length or height for age growth chart"></canvas><p class="chart-empty hidden" data-empty="length"></p><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="length"></tbody></table></div></div>
+          <div class="chart-stage"><canvas data-canvas="length" role="img" aria-label="Length or height for age growth chart"></canvas><p class="chart-empty hidden" data-empty="length"></p><div class="chart-marker no-print hidden" data-marker="length"></div><div class="chart-tip no-print hidden" data-tip="length"></div><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="length"></tbody></table></div></div>
           <footer class="chart-footnote"><span><i class="legend-line"></i>Recorded</span><span><i class="legend-line legend-reference"></i>WHO 3rd, 15th, 50th, 85th, 97th</span></footer>
         </article>
         <article class="chart-card" style="--metric-color:#dc6c55" data-chart="weight">
           <header class="chart-head"><span class="chart-index">02</span><div class="chart-title"><div class="chart-title-row"><h2>Weight for age</h2><small class="chart-current" data-current="weight"></small></div><p>Measured weight · kilograms</p></div><button class="text-button no-print" data-view-history="weight" type="button">View all</button></header>
-          <div class="chart-stage"><canvas data-canvas="weight" role="img" aria-label="Weight for age growth chart"></canvas><p class="chart-empty hidden" data-empty="weight"></p><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="weight"></tbody></table></div></div>
+          <div class="chart-stage"><canvas data-canvas="weight" role="img" aria-label="Weight for age growth chart"></canvas><p class="chart-empty hidden" data-empty="weight"></p><div class="chart-marker no-print hidden" data-marker="weight"></div><div class="chart-tip no-print hidden" data-tip="weight"></div><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="weight"></tbody></table></div></div>
           <footer class="chart-footnote"><span><i class="legend-line"></i>Recorded</span><span><i class="legend-line legend-reference"></i>WHO 3rd, 15th, 50th, 85th, 97th</span></footer>
         </article>
         <article class="chart-card" style="--metric-color:#347895" data-chart="head">
           <header class="chart-head"><span class="chart-index">03</span><div class="chart-title"><div class="chart-title-row"><h2>Head circumference for age</h2><small class="chart-current" data-current="head"></small></div><p>Maximum occipitofrontal circumference · centimetres</p></div><button class="text-button no-print" data-view-history="head" type="button">View all</button></header>
-          <div class="chart-stage"><canvas data-canvas="head" role="img" aria-label="Head circumference for age growth chart"></canvas><p class="chart-empty hidden" data-empty="head"></p><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="head"></tbody></table></div></div>
+          <div class="chart-stage"><canvas data-canvas="head" role="img" aria-label="Head circumference for age growth chart"></canvas><p class="chart-empty hidden" data-empty="head"></p><div class="chart-marker no-print hidden" data-marker="head"></div><div class="chart-tip no-print hidden" data-tip="head"></div><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="head"></tbody></table></div></div>
           <footer class="chart-footnote"><span><i class="legend-line"></i>Recorded</span><span><i class="legend-line legend-reference"></i>WHO 3rd, 15th, 50th, 85th, 97th</span></footer>
         </article>
         <article class="chart-card" style="--metric-color:#bc8331" data-chart="bmi">
           <header class="chart-head"><span class="chart-index">04</span><div class="chart-title"><div class="chart-title-row"><h2>BMI for age</h2><small class="chart-current" data-current="bmi"></small></div><p>kg/m² · calculated when length and weight share a date</p></div><button class="text-button no-print" data-view-history="bmi" type="button">View all</button></header>
-          <div class="chart-stage"><canvas data-canvas="bmi" role="img" aria-label="Body mass index for age growth chart"></canvas><p class="chart-empty hidden" data-empty="bmi"></p><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="bmi"></tbody></table></div></div>
+          <div class="chart-stage"><canvas data-canvas="bmi" role="img" aria-label="Body mass index for age growth chart"></canvas><p class="chart-empty hidden" data-empty="bmi"></p><div class="chart-marker no-print hidden" data-marker="bmi"></div><div class="chart-tip no-print hidden" data-tip="bmi"></div><div class="chart-table-wrap"><table class="chart-table"><thead><tr><th>Date</th><th>Age</th><th>Value</th><th>Comments</th></tr></thead><tbody data-table="bmi"></tbody></table></div></div>
           <footer class="chart-footnote"><span><i class="legend-line"></i>Recorded / calculated</span><span><i class="legend-line legend-reference"></i>WHO 3rd, 15th, 50th, 85th, 97th</span></footer>
         </article>
       </section>
@@ -1004,7 +1046,9 @@
       dialogMetric: null,
       editMeasurementId: null,
       installPrompt: null,
-      drawFrame: null
+      drawFrame: null,
+      chartPoints: {},
+      highlight: null
     };
 
     var byId = function (id) { return document.getElementById(id); };
@@ -1275,7 +1319,7 @@
     function tableRowHtml(row, metric) {
       var comments = row.comments || "";
       if (row.calculated) comments = '<span class="calculated-tag">Calculated</span>';
-      return '<tr ' + (row.calculated ? "" : 'data-id="' + row.id + '"') + ' data-metric="' + metric + '">' +
+      return '<tr ' + (row.calculated ? "" : 'data-id="' + row.id + '"') + ' data-metric="' + metric + '" data-row="' + row.id + '">' +
         "<td>" + escapeHtml(formatDate(row.measuredOn, false)) + "</td>" +
         "<td>" + escapeHtml(formatAge(row.measuredOn, true)) + "</td>" +
         "<td>" + escapeHtml(displayNumber(row, metric)) + "</td>" +
@@ -1483,6 +1527,9 @@
       var ctx = canvas.getContext("2d");
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, rect.width, rect.height);
+      // A redraw can move or remove points, so a highlight placed before it is stale.
+      if (state.highlight && state.highlight.metric === metric) clearHighlight();
+      state.chartPoints[metric] = [];
 
       var recorded = metricRows(metric).filter(function (row) {
         return state.profile.dateOfBirth && Number.isFinite(ageMonths(row.measuredOn)) && ageMonths(row.measuredOn) >= 0;
@@ -1588,6 +1635,7 @@
 
       if (recorded.length) {
         var userPoints = recorded.map(function (row) { return { x: x(ageMonths(row.measuredOn)), y: y(row.valueMetric), row: row }; });
+        state.chartPoints[metric] = userPoints;
         ctx.save();
         ctx.strokeStyle = METRICS[metric].color;
         ctx.lineWidth = 2.3;
@@ -1617,6 +1665,90 @@
       Object.keys(METRICS).forEach(drawChart);
     }
 
+    function nearestPoint(points, x, y, reach) {
+      var nearest = null;
+      var nearestDistance = reach;
+      points.forEach(function (point) {
+        var distance = Math.hypot(point.x - x, point.y - y);
+        // On a tie the later point wins, because it is drawn on top.
+        if (distance <= nearestDistance) {
+          nearest = point;
+          nearestDistance = distance;
+        }
+      });
+      return nearest;
+    }
+
+    function tipPosition(point, tip, stage) {
+      var edge = 6;
+      var gap = 16;
+      var left = Math.max(edge, Math.min(point.x - tip.width / 2, stage.width - tip.width - edge));
+      var top = point.y - tip.height - gap;
+      return { left: left, top: top < edge ? point.y + gap : top };
+    }
+
+    function tipHtml(row, metric) {
+      var percentile = percentileForMeasurement(row, metric);
+      return "<strong>" + escapeHtml(displayNumber(row, metric)) + "</strong>" +
+        (percentile ? "<span>" + escapeHtml(percentile) + "</span>" : "") +
+        "<span>" + escapeHtml(formatDate(row.measuredOn, false) + " · " + formatAge(row.measuredOn, true)) + "</span>";
+    }
+
+    function clearHighlight() {
+      if (!state.highlight) return;
+      var metric = state.highlight.metric;
+      state.highlight = null;
+      document.querySelector('[data-marker="' + metric + '"]').classList.add("hidden");
+      document.querySelector('[data-tip="' + metric + '"]').classList.add("hidden");
+      document.querySelectorAll('[data-table="' + metric + '"] .is-highlighted').forEach(function (row) {
+        row.classList.remove("is-highlighted");
+      });
+    }
+
+    // Scrolls only the table; scrollIntoView could also move the page under the pointer.
+    function revealTableRow(row) {
+      var wrap = row.closest(".chart-table-wrap");
+      var rowRect = row.getBoundingClientRect();
+      var top = wrap.getBoundingClientRect().top + wrap.clientTop;
+      var bottom = top + wrap.clientHeight;
+      top += wrap.querySelector("thead").offsetHeight;
+      if (rowRect.top < top) wrap.scrollTop -= top - rowRect.top;
+      else if (rowRect.bottom > bottom) wrap.scrollTop += rowRect.bottom - bottom;
+    }
+
+    // Marks one measurement on both its chart and its table. The values pop up only
+    // when it was picked on the chart: the table row already shows them.
+    function highlightMeasurement(metric, id, fromChart) {
+      var key = String(id);
+      if (state.highlight && state.highlight.metric === metric && state.highlight.key === key) return;
+      clearHighlight();
+      state.highlight = { metric: metric, key: key };
+
+      var tableRow = document.querySelector('[data-table="' + metric + '"] tr[data-row="' + key + '"]');
+      if (tableRow) {
+        tableRow.classList.add("is-highlighted");
+        if (fromChart) revealTableRow(tableRow);
+      }
+
+      // Entries without a place on the age axis have a table row but no point.
+      var point = (state.chartPoints[metric] || []).find(function (item) { return String(item.row.id) === key; });
+      if (!point) return;
+      var marker = document.querySelector('[data-marker="' + metric + '"]');
+      marker.style.left = point.x + "px";
+      marker.style.top = point.y + "px";
+      marker.classList.remove("hidden");
+      if (!fromChart) return;
+
+      var tip = document.querySelector('[data-tip="' + metric + '"]');
+      tip.innerHTML = tipHtml(point.row, metric);
+      tip.classList.remove("hidden");
+      var position = tipPosition(point,
+        { width: tip.offsetWidth, height: tip.offsetHeight },
+        { width: tip.parentElement.clientWidth });
+      tip.style.left = position.left + "px";
+      tip.style.top = position.top + "px";
+    }
+
     function setPrintDocumentTitle() {
       if (!state.profile) {
         document.title = defaultDocumentTitle;
@@ -1641,6 +1773,9 @@
         cancelAnimationFrame(state.drawFrame);
         state.drawFrame = null;
       }
+      // Paper keeps a table's scroll position, and hovering a point scrolls its table.
+      // Start from the newest rows so they are never missing from the page.
+      document.querySelectorAll(".chart-table-wrap").forEach(function (wrap) { wrap.scrollTop = 0; });
       drawAllCharts();
     }
 
@@ -2047,6 +2182,33 @@
       if (!row) return;
       if (byId("historyDialog").open) closeDialog("historyDialog");
       openMeasurementDialog(row.dataset.metric, Number(row.dataset.id));
+    });
+
+    document.querySelectorAll("[data-canvas]").forEach(function (canvas) {
+      var metric = canvas.dataset.canvas;
+      var pick = function (event) {
+        var reach = event.pointerType === "touch" ? 24 : 14;
+        var point = nearestPoint(state.chartPoints[metric] || [], event.offsetX, event.offsetY, reach);
+        if (point) highlightMeasurement(metric, point.row.id, true);
+        else clearHighlight();
+      };
+      canvas.addEventListener("pointermove", pick);
+      canvas.addEventListener("pointerdown", pick);
+      canvas.addEventListener("pointercancel", clearHighlight);
+      // Lifting a finger also "leaves"; keep the values up until the next tap.
+      canvas.addEventListener("pointerleave", function (event) {
+        if (event.pointerType !== "touch") clearHighlight();
+      });
+    });
+    document.querySelectorAll("[data-table]").forEach(function (table) {
+      table.addEventListener("pointerover", function (event) {
+        var row = event.target.closest("tr[data-row]");
+        if (row) highlightMeasurement(table.dataset.table, row.dataset.row, false);
+      });
+      table.addEventListener("pointerleave", clearHighlight);
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (!event.target.closest(".chart-stage")) clearHighlight();
     });
 
     window.addEventListener("resize", scheduleDraw);

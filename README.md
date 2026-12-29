@@ -170,6 +170,7 @@ takes effect on the deploy that ships it.
 - Separate length/height, weight, head circumference, and BMI-for-age charts
 - Five WHO reference curves: 3rd, 15th, 50th, 85th, and 97th percentiles
 - Smoothed recorded lines that pass through each measurement dot
+- Hover or tap a dot for its value, percentile, date, and age; dots and table rows highlight each other
 - Shared age range through today, while each recorded line stops at its own latest entry
 - Batch measurement entry with remembered value/unit, CSV preview import, edit, and delete
 - Automatic BMI rows when length and weight share a date
