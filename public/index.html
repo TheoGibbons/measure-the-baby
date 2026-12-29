@@ -1317,7 +1317,7 @@
     }
 
     function tableRowHtml(row, metric) {
-      var comments = row.comments || "";
+      var comments = escapeHtml(row.comments || "");
       if (row.calculated) comments = '<span class="calculated-tag">Calculated</span>';
       return '<tr ' + (row.calculated ? "" : 'data-id="' + row.id + '"') + ' data-metric="' + metric + '" data-row="' + row.id + '">' +
         "<td>" + escapeHtml(formatDate(row.measuredOn, false)) + "</td>" +
